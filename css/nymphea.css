@@ -1,0 +1,483 @@
+/* ==========================================================================
+   POLICES (tes fichiers, rangés par graisse comme chez la référence)
+   Thin  -> weight 200   |   Light -> weight 300
+   ========================================================================== */
+
+@font-face {
+  font-display: block;
+  font-family: "Diatype";
+  src: url("0cbaf4db34cce5bd4310de4f529863ec.woff2") format("woff2"),
+       url("0cbaf4db34cce5bd4310de4f529863ec.woff") format("woff"),
+       url("0cbaf4db34cce5bd4310de4f529863ec.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200;
+}
+
+@font-face {
+  font-display: block;
+  font-family: "Diatype";
+  src: url("1a1a007c80906d0288ce398b89811944.woff2") format("woff2"),
+       url("1a1a007c80906d0288ce398b89811944.woff") format("woff"),
+       url("1a1a007c80906d0288ce398b89811944.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 300;
+}
+
+@font-face {
+  font-display: block;
+  font-family: "Perpetua";
+  src: url("../fonts/Perpetua-Regular.otf") format("opentype");
+  font-style: normal;
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   RESET
+   ========================================================================== */
+
+*,
+:after,
+:before {
+  border: none;
+  box-sizing: border-box;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: from-font;
+}
+
+blockquote, dd, dl, figure, h1, h2, h3, h4, h5, h6, hr, p, pre {
+  margin: 0;
+}
+
+menu, ol, ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+  margin: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+iframe, img, svg, video {
+  display: block;
+}
+
+img, video {
+  height: auto;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   LE COEUR DU SYSTÈME FLUIDE
+   Tout est en rem. Le rem change selon la largeur de fenêtre :
+     - jusqu'à 979px : 12px (mobile)
+     - de 980px à 1279px : 10px
+     - à partir de 1280px : proportionnel à la largeur (voir tout en bas)
+   Du coup polices, marges, paddings et boîtes grandissent EN MÊME TEMPS.
+   ========================================================================== */
+
+:root {
+  --text-color: #262626;
+  --bg-color: #f2f2f2;
+  --block-bg-color: #fafafa;
+  --primary: #9fc6cc;
+
+  /* TAILLES DE TEXTE : en rem, donc synchronisées avec toute la mise en page */
+  --taille-titre: 2.5rem;   /* logo + titre h1 */
+  --fs-texte: 1.24rem;      /* texte courant */
+  --fs-legende: 1rem;       /* légendes */
+  --fs-menu: 1.24rem;       /* menu */
+  --fs-about: 1.14rem;      /* texte du about */
+  /* RÉGLAGES DU TEXTE (à ajuster pour coller à la référence) */
+  --echelle: 0.95;    /* taille du texte : 0.95 = 5 % plus petit que la référence (valeur validée) */
+  --etirement-titre: 1.01; /* élargissement du logo et du titre : 1 = aucun */
+  --etirement: 1.015;  /* élargissement horizontal : 1 = aucun. Plus c'est haut, plus le texte devient flou */
+  --espacement: 0em;  /* alternative NETTE à l'étirement : 0.01em = lettres un peu plus espacées */
+}
+
+html {
+  font-family: "Diatype", "ABC Diatype Light", sans-serif;
+  line-height: 1.5rem;
+  font-size: 10px;
+  font-weight: 300;
+  text-underline-position: from-font;
+  height: 100%;
+}
+
+body {
+  color: var(--text-color);
+  display: flex;
+  justify-content: space-evenly;
+  min-height: 100%;
+  margin: 0;
+  font-size: calc(1.24rem * var(--echelle));
+  line-height: 1.6rem;
+  background-color: var(--bg-color);
+}
+
+/* ==========================================================================
+   SIDEBAR + MENU
+   ========================================================================== */
+
+#sidebar {
+  position: sticky;
+  top: 2rem;
+  z-index: 1000;
+  display: inline-block;
+  padding: 0.8rem 1.2rem 1.2rem;
+  background-color: var(--block-bg-color);
+  border-radius: 0.25rem;
+}
+
+#sitename,
+main header h1 {
+  color: #323232; /* = noir à 80 % sur fond #fafafa, mais en couleur pleine (sans opacity) pour un rendu plus net */
+  font-family: "Perpetua", Georgia, serif;
+  font-size: var(--taille-titre);
+  line-height: 2.5rem;
+  font-weight: 300;
+}
+
+#sitename a,
+#mainmenu a {
+  text-decoration: none;
+  text-transform: lowercase;
+}
+
+#mainmenu {
+  font-size: calc(var(--fs-menu) * var(--echelle));
+  line-height: 1.7rem;
+  padding-top: 3.8rem;
+}
+
+#mainmenu li {
+  padding: 0.1rem 0;
+}
+
+#mainmenu li a {
+  opacity: 0.45;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+#mainmenu li a:hover {
+  opacity: 1;
+  color: var(--primary);
+}
+
+/* lien de la page active */
+body.route-videos #menu-link-videos a {
+  opacity: 1;
+  color: var(--text-color);
+}
+
+/* hamburger (caché sur grand écran) */
+#toggle-menu {
+  display: none;
+}
+
+#toggle-menu-label {
+  display: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  cursor: pointer;
+  align-items: center;
+}
+
+#toggle-menu:not(:checked) + #toggle-menu-label > #close-menu-icon,
+#toggle-menu:checked + #toggle-menu-label > #bread-menu-icon {
+  display: none;
+}
+
+/* ==========================================================================
+   CONTENU PRINCIPAL
+   ========================================================================== */
+
+main {
+  flex-basis: 75%;
+  margin: 2rem 0;
+  position: relative;
+  font-size: calc(var(--fs-texte) * var(--echelle));
+  line-height: 1.6rem;
+}
+
+/* bloc du titre */
+main header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.8rem 1.2rem 3.9rem;
+  background-color: var(--block-bg-color);
+  border-radius: 0.25rem;
+  margin-bottom: -1rem;
+  overflow: scroll;
+  scrollbar-width: none;
+}
+
+main header:has(+ article) {
+  max-width: 60%;
+}
+
+main header .title {
+  margin: 0;
+  transform: scaleX(var(--etirement-titre));
+  transform-origin: left center;
+}
+
+#sitename a {
+  display: inline-block;
+  transform: scaleX(var(--etirement-titre));
+  transform-origin: left center;
+}
+
+main h1, main h2, main h3, main h4 {
+  margin: 2rem 0;
+}
+
+main hr {
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+main p {
+  margin: 1rem 0;
+}
+
+/* bloc de texte principal (60% de la largeur) */
+main article {
+  padding: 1rem;
+  background-color: var(--block-bg-color);
+  border-radius: 0.25rem;
+  max-width: 60%;
+}
+
+main article > :first-child,
+main article > .about:first-child + *,
+main .about .about-content > :first-child {
+  margin-top: 0;
+}
+
+main .justify {
+  text-align: justify;
+}
+
+/* vidéo + légende */
+main .raw-html-embed {
+  margin: 2rem 0;
+  font-size: calc(var(--fs-legende) * var(--echelle));
+  font-weight: 200;
+  line-height: 1.2rem;
+}
+
+main .raw-html-embed > iframe {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.6rem;
+}
+
+/* images + légendes */
+main figure {
+  clear: both;
+  margin: 2rem 0;
+}
+
+main img {
+  border-radius: 0.25rem;
+}
+
+/* Élargissement horizontal du texte (effet « plus rond »).
+   La largeur est divisée par le même facteur pour que le texte ne dépasse jamais de sa boîte,
+   et le texte justifié reste correctement aligné. */
+main p,
+main figcaption,
+main .legend {
+  letter-spacing: var(--espacement);
+  transform: scaleX(var(--etirement));
+  transform-origin: left top;
+  width: calc(100% / var(--etirement));
+}
+
+/* légendes : ancien h6, aplati verticalement de 4 % en plus de l'élargissement */
+main figcaption,
+main .legend {
+  transform: scaleX(var(--etirement)) scaleY(0.96);
+}
+
+#mainmenu a {
+  display: inline-block;
+  transform: none; /* aucun transform : rendu net, comme ton menu d'origine */
+}
+
+main figcaption {
+  padding-top: 0.6rem;
+  font-size: calc(var(--fs-legende) * var(--echelle));
+  line-height: 1.2rem;
+  font-weight: 200;
+}
+
+/* cartel (colonne de droite, 40%) */
+main .about {
+  width: calc(40% - 1rem);
+  position: absolute;
+  z-index: 20;
+  right: 0;
+  border-radius: 0.25rem;
+  background-color: var(--block-bg-color);
+  padding: 1rem;
+  margin-top: -1rem !important;
+}
+
+/* TEXTE DU ABOUT : tes anciens réglages h4 (Diatype Thin, #262626, interligne 1.35, clamp(12px, 0.923vw, 24px)) */
+main .about .about-content {
+  color: #262626;
+  opacity: 1;
+  font-family: "Diatype", "ABC Diatype Thin", sans-serif; /* = ta "ABC Diatype Thin" */
+  font-size: calc(var(--fs-about) * var(--echelle));
+  line-height: 1.35;
+  font-weight: 200;
+}
+
+/* le about n'utilise pas l'élargissement du reste du texte (ton h4 avait scaleX(1)) */
+main .about p {
+  transform: scaleX(1);
+  width: 100%;
+  letter-spacing: 0;
+}
+
+/* séparateurs du about : identiques à la référence */
+main .about hr {
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+/* TITRE DU ABOUT : ton ancien h2 (Arial italique, 100, noir 80 %, aplati verticalement de 4 %) */
+main .about .cartel-title {
+  font-family: Arial, sans-serif;
+  font-size: calc(var(--fs-about) * var(--echelle));
+  font-style: italic;
+  font-weight: 100;
+  color: #000;
+  opacity: 0.8;
+  transform: scaleY(0.96);
+  transform-origin: left top;
+  -webkit-text-stroke: 0;
+}
+
+main .about .about-content img {
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   MOBILE / TABLETTE (jusqu'à 979px)
+   ========================================================================== */
+
+@media (max-width: 979px) {
+  html {
+    font-size: 12px;
+  }
+
+  body {
+    display: block;
+  }
+
+  #sidebar-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  #sidebar {
+    display: flex;
+    width: 100%;
+    height: auto;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem;
+    background-color: var(--bg-color);
+  }
+
+  #sitename {
+    font-size: 2.2rem;
+    line-height: 2.2rem;
+  }
+
+  #mainmenu {
+    display: none;
+    position: fixed;
+    top: 4.6rem;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 4.6rem);
+    background-color: var(--bg-color);
+    z-index: 1000;
+    padding: 1.2rem;
+  }
+
+  #toggle-menu-label {
+    display: flex;
+  }
+
+  #sidebar #toggle-menu:checked ~ #mainmenu {
+    display: block;
+  }
+
+  main {
+    padding: 0;
+    margin: 0;
+  }
+
+  main header {
+    min-height: auto;
+    padding: 0.8rem 1rem 1rem;
+    border-radius: 0;
+    margin: 0;
+  }
+
+  main header:has(+ article) {
+    max-width: unset;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  main header h1 {
+    font-size: 2rem;
+    line-height: 2.2rem;
+  }
+
+  main article {
+    max-width: 100%;
+  }
+
+  main .about {
+    float: none;
+    width: 100%;
+    position: static;
+    padding: 1rem 0;
+  }
+
+}
+
+/* ==========================================================================
+   GRAND ÉCRAN (≥ 1280px) : tout grandit proportionnellement à la fenêtre.
+   À 1280px, 1rem = 10px ; à 1920px, 1rem = 15px ; etc.
+   ========================================================================== */
+
+@media (min-width: 1280px) {
+  html {
+    font-size: calc((1 / 1.28) * 1vw);
+  }
+}
